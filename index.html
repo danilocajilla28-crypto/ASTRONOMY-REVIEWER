@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astronomy Midterm Study Portal</title>
+    
+    <!-- MathJax for LaTeX Rendering (Included as per the Analytical Chem design) -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            /* Theme: Deep Space Navy, Starlight Gold, and Cosmic Indigo */
+            --primary: #4f46e5; /* Indigo 600 */
+            --dark-primary: #312e81; /* Indigo 900 */
+            --accent: #f59e0b; /* Amber 500 (Star-like) */
+            --bg-gradient-1: #0f172a; /* Slate 900 - Deep Space */
+            --bg-gradient-2: #1e1b4b; /* Deepest Purple/Indigo */
+            --glass-bg: rgba(255, 255, 255, 0.94);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --text-main: #1e293b;
+            --text-secondary: #475569;
+            --correct-bg: #dcfce7;
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2;
+            --wrong-text: #b91c1c;
+            --shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1100px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(79, 70, 229, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark-primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--dark-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .header-titles h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--dark-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+            display: none;
+        }
+
+        /* NAVIGATION TABS */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 10px 25px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .nav-btn:hover {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--dark-primary);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(79, 70, 229, 0.2); 
+            border-radius: 10px; 
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: rgba(79, 70, 229, 0.4); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 35px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(79, 70, 229, 0.2);
+            border-bottom-color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(79, 70, 229, 0.1);
+            transform: translateX(-4px);
+        }
+
+        /* REVIEWER STYLES */
+        .reviewer-content h2 {
+            color: var(--dark-primary);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .reviewer-content h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .reviewer-content p, .reviewer-content li {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .reviewer-content th, .reviewer-content td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .reviewer-content th {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .reviewer-content tr:last-child td { border-bottom: none; }
+        .reviewer-content tr:nth-child(even) { background-color: #f8fafc; }
+
+        .reviewer-content ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .formula {
+            background: rgba(79, 70, 229, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: block;
+            margin: 10px 0;
+            color: var(--dark-primary);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            text-align: center;
+            font-size: 1.1rem;
+            overflow-x: auto;
+        }
+        
+        .inline-math {
+            color: var(--dark-primary);
+            font-weight: 600;
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: #fff;
+            border: 2px solid #f1f5f9;
+            padding: 15px 22px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: #f0fdfa;
+            transform: translateX(4px);
+        }
+
+        .option.selected:not(.disabled) {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: #28a745;
+            color: var(--correct-text);
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: #dc3545;
+            color: var(--wrong-text);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .option input {
+            margin-right: 15px;
+            transform: scale(1.2);
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 65px;
+        }
+
+        .feedback {
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid rgba(21, 128, 61, 0.2);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: var(--wrong-bg);
+            color: var(--wrong-text);
+            border: 1px solid rgba(185, 28, 28, 0.2);
+        }
+
+        /* IDENTIFICATION STYLES */
+        .ident-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ident-input-group input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 1.15rem;
+            background: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .ident-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        }
+
+        .ident-answer {
+            display: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            background: #e0e7ff;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 20px;
+            border: 1px solid #bae6fd;
+            font-size: 1.2rem;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .self-grade-container {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .self-grade-container p {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .grade-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .grade-btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .grade-btn.yes {
+            background-color: #10b981;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .grade-btn.no {
+            background-color: #ef4444; 
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: #fff;
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .score-val {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .nav-btn { padding: 8px 15px; font-size: 0.95rem; }
+            .question-box { font-size: 1.15rem; }
+            .option { font-size: 1rem; padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Tabs">⌂</button>
+                <div class="header-titles">
+                    <h1>Astronomy Midterm</h1>
+                    <p>Starry Sky, Telescopes, Stars & Sun</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <nav id="main-nav">
+            <button class="nav-btn active" onclick="switchMainTab('reviewer')">Concept Reviewer</button>
+            <button class="nav-btn" onclick="switchMainTab('mcq-menu')">Multiple Choice</button>
+            <button class="nav-btn" onclick="switchMainTab('ident-menu')">Identification</button>
+        </nav>
+
+        <main id="main-content">
+            <!-- SECTION 1: CONCEPT REVIEWER -->
+            <section id="reviewer" class="section active reviewer-content">
+                <h2>Week 1: Understanding the Starry Sky</h2>
+                <p>This module introduces the observable sky from Earth's surface and explains how apparent motions arise from Earth's own movements.</p>
+
+                <h3>The Stargazer's View & Coordinates</h3>
+                <ul>
+                    <li><strong>Celestial Sphere:</strong> An imaginary sphere surrounding the observer on Earth where all celestial objects appear to lie, helping astronomers describe positions without implying Earth is the center of the universe.</li>
+                    <li><strong>Horizon:</strong> The boundary between Earth and sky.</li>
+                    <li><strong>Zenith:</strong> The point directly overhead, while the opposite point below is the <strong>nadir</strong>.</li>
+                    <li><strong>Celestial Equator:</strong> The projection of Earth's equator onto the sky, dividing it into northern and southern halves.</li>
+                    <li><strong>Celestial Meridian:</strong> The great circle passing through your zenith and the north and south points on your horizon.</li>
+                    <li><strong>Declination (Dec):</strong> Measures how far an object lies north or south of the celestial equator (+90° to -90°).</li>
+                    <li><strong>Right Ascension (RA):</strong> Measures position eastward along the celestial equator, expressed in hours, minutes, and seconds.</li>
+                </ul>
+
+                <h3>Constellations & Sky Patterns</h3>
+                <ul>
+                    <li>The International Astronomical Union (IAU) officially defines <strong>88 constellations</strong> as specific regions of the sky, not physical star groupings.</li>
+                    <li>The <strong>ecliptic</strong> is the apparent path of the Sun against the background stars. The 12 constellations located around it are the zodiac.</li>
+                    <li><strong>Hydra</strong> is the longest constellation, stretching over 100° across the sky.</li>
+                    <li>The Big Dipper is an <strong>asterism</strong> (a well-known pattern forming part of a larger constellation), located within Ursa Major.</li>
+                    <li><strong>Scorpius</strong> is one of the few constellations whose curved line of stars closely matches its name.</li>
+                </ul>
+
+                <h3>Location & Apparent Motions</h3>
+                <ul>
+                    <li><strong>Diurnal motion:</strong> The smooth daily paths stars appear to take across the sky due to Earth's rotation.</li>
+                    <li><strong>Circumpolar stars:</strong> Stars that never rise or set, remaining above the horizon at all times (e.g., near the north celestial pole).</li>
+                    <li><strong>Seasons:</strong> Caused by Earth's axial tilt of <strong>23.5°</strong>, not by variations in Earth's distance from the Sun.</li>
+                    <li><strong>Equinoxes:</strong> Occur when the Sun crosses the celestial equator, making day and night nearly equal globally.</li>
+                </ul>
+
+                <hr style="margin: 40px 0; border: none; border-top: 2px dashed var(--glass-border);">
+
+                <h2>Week 2: Light and Telescopes</h2>
+
+                <h3>The Nature of Light & Electromagnetic Spectrum</h3>
+                <ul>
+                    <li>Light acts as both a wave and a particle.</li>
+                    <li><strong>Wavelength:</strong> The distance from any point on a wave to the next identical point. Visible light ranges from 4000 Å (400 nm) to 7000 Å (700 nm).</li>
+                    <li><strong>Frequency:</strong> Measured in Hertz (Hz).</li>
+                    <li><strong>Electromagnetic Spectrum (Shortest to Longest):</strong> Gamma rays, X-rays, Ultraviolet, Visible, Infrared, Microwaves, Radio Waves.</li>
+                </ul>
+
+                <h3>Thermal Radiation & Color</h3>
+                <ul>
+                    <li>Stars act as nearly perfect radiators called <strong>blackbodies</strong>.</li>
+                    <li><strong>Wien's Law:</strong> Peak wavelength is inversely proportional to temperature.</li>
+                    <li><strong>Stefan-Boltzmann Law:</strong> Total energy emitted rises as the fourth power of temperature.</li>
+                    <li>Hot stars are Blue-white (e.g., Vega, Sirius at 10,000 K). Cool stars are Red (e.g., Antares, Betelgeuse at ~3,000 K).</li>
+                </ul>
+
+                <h3>Telescopes</h3>
+                <ul>
+                    <li><strong>Refracting telescopes:</strong> Use a front lens to bend starlight. First used by Galileo in 1609.</li>
+                    <li><strong>Reflecting telescopes:</strong> Use a curved mirror. Includes Newtonian and Cassegrain designs.</li>
+                    <li><strong>Resolving power:</strong> The ability to produce sharp, detailed images and separate close objects.</li>
+                    <li><strong>Interferometry:</strong> Combines beams from multiple telescopes to simulate a giant aperture (used extensively in radio astronomy).</li>
+                    <li>X-ray and Gamma-ray telescopes must be placed in space because Earth's atmosphere blocks high-energy radiation.</li>
+                </ul>
+
+                <hr style="margin: 40px 0; border: none; border-top: 2px dashed var(--glass-border);">
+
+                <h2>Week 3: The Stars</h2>
+
+                <h3>Measuring Distances & Spectra</h3>
+                <ul>
+                    <li><strong>Stellar Parallax:</strong> Apparent change in a star's position observed from opposite sides of Earth's orbit. Measured in seconds of arc.</li>
+                    <li><strong>One parsec (pc):</strong> Distance to a star whose parallax is 1 second of arc (3.26 light-years).</li>
+                    <li><strong>Continuous spectrum:</strong> Array of all rainbow colors.</li>
+                    <li><strong>Emission spectrum:</strong> Bright-colored lines.</li>
+                    <li><strong>Absorption spectrum:</strong> Dark lines across a continuous spectrum (like stellar spectra). <em>Fraunhofer lines</em> are dark lines in the Sun's spectrum.</li>
+                </ul>
+
+                <h3>Spectral Classes</h3>
+                <ul>
+                    <li>Classification system modified by Annie J. Cannon: <strong>O, B, A, F, G, K, M, L, T</strong> (Hottest to Coolest).</li>
+                    <li>Class O: Hottest, blue-violet. Class M: Cool, red, titanium oxide bands.</li>
+                    <li>The Sun is a <strong>Class G</strong> star.</li>
+                </ul>
+
+                <h3>Luminosity, Magnitude, and H-R Diagram</h3>
+                <ul>
+                    <li><strong>Apparent magnitude (m):</strong> How bright a star appears. A difference of 5 magnitudes equals 100 times in brightness (2.512 times per magnitude).</li>
+                    <li><strong>Absolute magnitude (M):</strong> Intrinsic brightness at 10 parsecs.</li>
+                    <li><strong>Hertzsprung-Russell (H-R) Diagram:</strong> Plots Luminosity vs. Temperature.</li>
+                    <li><strong>Main Sequence:</strong> Diagonal band holding 90% of stars.</li>
+                    <li><strong>White Dwarfs:</strong> Hot but dim, Earth-sized (bottom left). <strong>Red Giants:</strong> Cool but very bright (top right).</li>
+                </ul>
+
+                <h3>Binary Star Systems</h3>
+                <ul>
+                    <li><strong>Visual binary:</strong> Separable with a telescope.</li>
+                    <li><strong>Astrometric binary:</strong> Visible star and unseen companion inferred from variable proper motion.</li>
+                    <li><strong>Spectroscopic binary:</strong> Unresolvable visually; revealed by varying Doppler shifts.</li>
+                    <li><strong>Eclipsing binary:</strong> One star passes in front of its companion (e.g., Algol).</li>
+                </ul>
+
+                <hr style="margin: 40px 0; border: none; border-top: 2px dashed var(--glass-border);">
+
+                <h2>Week 4: The Sun</h2>
+
+                <h3>Internal Structure</h3>
+                <ul>
+                    <li><strong>Core:</strong> 15 million K. Nuclear fusion converts hydrogen into helium, producing energy and <strong>neutrinos</strong>.</li>
+                    <li><strong>Radiation Zone:</strong> Energy moves slowly outward as photons are continuously absorbed and re-emitted.</li>
+                    <li><strong>Convection Zone:</strong> Rising and sinking currents carry energy to the surface.</li>
+                </ul>
+
+                <h3>Atmosphere</h3>
+                <ul>
+                    <li><strong>Photosphere:</strong> Visible "light ball" surface (5800 K). Exhibits limb darkening and <strong>granulation</strong>.</li>
+                    <li><strong>Chromosphere:</strong> "Color ball" reaching 15,000 K. Visible during eclipses. Contains fiery jets called <strong>spicules</strong>.</li>
+                    <li><strong>Corona:</strong> Outermost layer reaching 2 million K. Emits X-rays and solar wind.</li>
+                </ul>
+
+                <h3>Sunspots & Solar Cycle</h3>
+                <ul>
+                    <li><strong>Sunspots:</strong> Temporary, dark, cooler patches on the photosphere caused by intense magnetic fields (Zeeman effect). Center is the <strong>umbra</strong>, outer region is the <strong>penumbra</strong>.</li>
+                    <li><strong>Solar Cycle:</strong> Sunspot activity cycle lasts roughly 11 years. A full magnetic reversal spans 22 years.</li>
+                    <li><strong>Differential Rotation:</strong> Sun rotates faster at the equator (25 days) than at poles (35 days).</li>
+                </ul>
+
+                <h3>Solar Eruptions</h3>
+                <ul>
+                    <li><strong>Solar Flares:</strong> Explosive releases of light and invisible radiation.</li>
+                    <li><strong>Coronal Mass Ejections (CMEs):</strong> Eruptions propelling plasma into space.</li>
+                    <li>Earth Impacts: Charged particles create auroras and geomagnetic storms (disrupting satellites and power grids, increasing atmospheric drag like with Skylab).</li>
+                </ul>
+            </section>
+
+            <!-- MCQ MENU -->
+            <section id="mcq-menu" class="section">
+                <div class="menu-header">
+                    <h2 class="menu-title">Multiple Choice Quizzes</h2>
+                    <p class="menu-subtitle">Select a category based on the midterm reviewer structure.</p>
+                </div>
+                <div class="grid" id="mcq-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- MCQ QUIZ (ONE ITEM AT A TIME) -->
+            <section id="mcq-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Categories</button>
+                <div class="progress-container">
+                    <div id="mcq-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="mcq-question-text" class="question-box">Loading...</div>
+                <div id="mcq-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="mcq-feedback" class="feedback"></div>
+                    <button id="mcq-action-btn" class="btn">Next Question ➜</button>
+                </div>
+            </section>
+
+            <!-- IDENT MENU -->
+            <section id="ident-menu" class="section">
+                <div class="menu-header">
+                    <h2 class="menu-title">Identification Topics</h2>
+                    <p class="menu-subtitle">Fill-in-the-blank practice based on key terms.</p>
+                </div>
+                <div class="grid" id="ident-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- IDENT QUIZ (ONE ITEM AT A TIME) -->
+            <section id="ident-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Topics</button>
+                <div class="progress-container">
+                    <div id="ident-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="ident-question-text" class="question-box">Loading...</div>
+                <div class="ident-input-group">
+                    <input type="text" id="ident-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                
+                <div id="ident-answer" class="ident-answer"></div>
+
+                <div id="self-grade-container" class="self-grade-container">
+                    <p>Did you get it right?</p>
+                    <div class="grade-btn-group">
+                        <button class="grade-btn yes" id="btn-yes" onclick="handleIdentSelfGrade(true)">Yes (+1 Point)</button>
+                        <button class="grade-btn no" id="btn-no" onclick="handleIdentSelfGrade(false)">No</button>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div style="flex:1"></div>
+                    <button id="ident-action-btn" class="btn" style="display:block;">Reveal Answer</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.2rem; border: none; color: var(--dark-primary);">Quiz Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.2rem; color: var(--text-secondary);">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Menu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- MCQ DATA (From 100-item PDF) ---
+        const mcqData = {
+            "Part 1: Remembering": [
+                { q: "What is the boundary between the Earth and the sky called?", o: ["Zenith", "Horizon", "Celestial Equator", "Meridian"], a: 1 },
+                { q: "How many official constellations are recognized by the International Astronomical Union (IAU)?", o: ["12", "60", "88", "100"], a: 2 },
+                { q: "Which constellation is the longest, stretching across more than 100 degrees of the sky?", o: ["Orion", "Ursa Major", "Scorpius", "Hydra"], a: 3 },
+                { q: "What is the term for the apparent path of the Sun against the background stars?", o: ["Ecliptic", "Celestial Meridian", "Right Ascension", "Zenith"], a: 0 },
+                { q: "What is the range of wavelengths for visible light?", o: ["100 to 400 Angstroms", "4000 to 7000 Angstroms", "10,000 to 30,000 Angstroms", "1 to 100 nanometers"], a: 1 },
+                { q: "Which sequence correctly orders stellar spectral classes from hottest to coolest?", o: ["ABFGKMLTO", "OBAFGKMLT", "LTMKGFOBA", "OBGAMKFLT"], a: 1 },
+                { q: "What spectral class is our Sun?", o: ["Class O", "Class A", "Class G", "Class M"], a: 2 },
+                { q: "One parsec (pc) is equivalent to approximately how many light-years?", o: ["1.5", "3.26", "8.6", "10.5"], a: 1 },
+                { q: "What is the formula to calculate the speed of a wave?", o: ["Speed = Frequency / Wavelength", "Speed = Frequency x Wavelength", "Speed = Wavelength / Frequency", "Speed = Frequency + Wavelength"], a: 1 },
+                { q: "What two properties are plotted on the Hertzsprung-Russell (H-R) diagram?", o: ["Mass and Diameter", "Distance and Proper Motion", "Luminosity and Temperature", "Radial Velocity and Density"], a: 2 },
+                { q: "What is the approximate temperature of the Sun's core?", o: ["5,800 K", "15,000 K", "2 million K", "15 million K"], a: 3 },
+                { q: "How long is the average sunspot cycle from maximum to the next maximum?", o: ["4.8 years", "11 years", "22 years", "25 years"], a: 1 },
+                { q: "How long does a complete solar magnetic activity cycle take?", o: ["11 years", "22 years", "25 years", "35 years"], a: 1 },
+                { q: "What was the name of the first U.S. space station that was lost due to atmospheric drag during a solar maximum?", o: ["Voyager 1", "Skylab", "SOHO", "Spitzer"], a: 1 },
+                { q: "What is Earth's approximate axial tilt?", o: ["14 degrees", "15 degrees", "23.5 degrees", "90 degrees"], a: 2 },
+                { q: "Who was the first person to use a refracting telescope astronomically in 1609?", o: ["Isaac Newton", "Galileo", "Henry Draper", "Karl Jansky"], a: 1 },
+                { q: "What type of spectrum do stellar spectra generally display?", o: ["Emission spectrum", "Continuous spectrum", "Absorption spectrum", "Radio spectrum"], a: 2 },
+                { q: "Who is considered the pioneer of radio astronomy for discovering radio waves from the Milky Way in 1931?", o: ["Heinrich Hertz", "Anders Ångström", "Karl Jansky", "Christian Doppler"], a: 2 },
+                { q: "Which is the innermost layer of the Sun's atmosphere, representing its visible surface?", o: ["Photosphere", "Chromosphere", "Corona", "Convection Zone"], a: 0 },
+                { q: "Which outermost layer of the Sun's atmosphere extends millions of kilometers into space?", o: ["Photosphere", "Chromosphere", "Corona", "Radiative Zone"], a: 2 },
+                { q: "What instrument allows astronomers to block the light of the photosphere to observe the corona outside of an eclipse?", o: ["Spectroheliograph", "Coronagraph", "Interferometer", "Magnetograph"], a: 1 },
+                { q: "What device splits starlight into its different wavelengths to create a spectrum?", o: ["CCD", "Spectrograph", "Photometer", "Star tracker"], a: 1 },
+                { q: "What is the central, darkest region of a sunspot called?", o: ["Granule", "Facula", "Penumbra", "Umbra"], a: 3 },
+                { q: "What unit is commonly used to measure the frequency of a wave?", o: ["Angstrom", "Nanometer", "Hertz", "Parsec"], a: 2 },
+                { q: "What is the average lifespan of a solar granule?", o: ["5 minutes", "15 minutes", "24 hours", "11 years"], a: 0 }
+            ],
+            "Part 2: Understanding": [
+                { q: "Which of the following is the actual cause of Earth's changing seasons?", o: ["The variation in Earth's distance from the Sun", "The tilt of Earth's axis altering the angle of sunlight", "The varying energy output of the solar cycle", "The gravitational pull of the Moon"], a: 1 },
+                { q: "Why do sunspots appear dark on the Sun's surface?", o: ["They are shadows cast by passing planets.", "They are holes in the photosphere exposing the dark interior.", "They are regions of solid rock on the gaseous surface.", "They are cooler than the surrounding, hotter photosphere."], a: 3 },
+                { q: "Why must X-ray and gamma-ray telescopes be placed in space?", o: ["They require zero gravity to align their mirrors.", "Earth's atmosphere completely blocks these high-energy rays.", "They need to be closer to the stars they are observing.", "The instruments must be kept incredibly hot to function."], a: 1 },
+                { q: "What is a primary difference between Astronomy and Astrology?", o: ["Astronomy relies on scientific evidence and testing; astrology relies on symbolic interpretations.", "Astronomy only studies the Sun; astrology studies all the planets.", "Astronomy predicts human behavior; astrology predicts cosmic events.", "Astronomy is an ancient myth; astrology is a modern science."], a: 0 },
+                { q: "What phenomenon explains why the edge of the Sun's disk appears darker than the center?", o: ["Limb darkening", "Zeeman effect", "Doppler shift", "Granulation"], a: 0 },
+                { q: "How does an asterism differ from a constellation?", o: ["An asterism is an official IAU boundary; a constellation is not.", "An asterism is a recognizable pattern that is part of a larger constellation.", "An asterism is a group of planets; a constellation is a group of stars.", "An asterism only contains circumpolar stars."], a: 1 },
+                { q: "What is the primary function of the objective in a telescope?", o: ["To magnify the image for the observer's eye", "To split the light into a spectrum", "To gather and focus incoming light", "To block out atmospheric interference"], a: 2 },
+                { q: "According to Wien's law of radiation, what is the relationship between a blackbody's temperature and its peak wavelength?", o: ["They are directly proportional.", "They are inversely proportional.", "Temperature has no effect on wavelength.", "The wavelength squares as temperature doubles."], a: 1 },
+                { q: "What is diurnal motion?", o: ["The physical movement of stars through the galaxy", "The apparent daily movement of stars across the sky due to Earth's rotation", "The yearly shift of constellations due to Earth's revolution", "The wobble of Earth's axis over thousands of years"], a: 1 },
+                { q: "What defines a circumpolar star?", o: ["It crosses the zenith every night.", "It is located exactly on the celestial equator.", "It remains above the horizon at all times of the year.", "It shifts its position rapidly relative to background stars."], a: 2 },
+                { q: "How does energy primarily move through the Sun's radiation zone?", o: ["Through rapid, large-scale gas currents", "By continuous absorption and re-emission of photons", "Through the high-speed solar wind", "By powerful magnetic field lines"], a: 1 },
+                { q: "What is a Coronal Mass Ejection (CME)?", o: ["A brief flash of invisible radiation from a sunspot", "The continuous flow of charged particles from a coronal hole", "A massive eruption propelling plasma and prominences into space", "The sudden collapse of the solar core"], a: 2 },
+                { q: "What causes the aurora borealis and aurora australis on Earth?", o: ["Sunlight reflecting off polar ice caps", "High-energy X-rays heating the ozone layer", "Charged solar particles exciting atmospheric atoms and ions", "Magnetic fields splitting incoming light waves"], a: 2 },
+                { q: "What type of spectrum is produced by a blazing ball of gas where light from a bright surface is blurred together?", o: ["Emission spectrum", "Absorption spectrum", "Continuous spectrum", "Radio spectrum"], a: 2 },
+                { q: "What does stellar parallax actually measure?", o: ["The true intrinsic brightness of a star", "The apparent shift of a nearby star against distant stars due to Earth's orbit", "The speed at which a star is moving away from us", "The splitting of a star's spectral lines in a magnetic field"], a: 1 },
+                { q: "What is the defining characteristic of stars located on the main sequence of the H-R diagram?", o: ["They are in the final stages of their lifecycles.", "They represent about 90 percent of all stars, including the Sun.", "They are extremely large but have very low surface temperatures.", "They have collapsed into extremely dense, Earth-sized objects."], a: 1 },
+                { q: "What is the difference between apparent magnitude and absolute magnitude?", o: ["Apparent is true brightness; absolute is how it looks from Earth.", "Apparent is how it looks from Earth; absolute is intrinsic brightness.", "Apparent is used for planets; absolute is used for stars.", "Apparent measures distance; absolute measures temperature."], a: 1 },
+                { q: "What does the resolving power of a telescope dictate?", o: ["How much larger an object appears", "How much light it can gather", "Its ability to produce sharp, detailed images", "The range of colors it can detect"], a: 2 },
+                { q: "Why must radio telescopes have such large dishes?", o: ["Because radio waves travel much slower than visible light", "Because radio waves have very long wavelengths, requiring large apertures for clear images", "To prevent cosmic rays from damaging the receiver", "To capture signals from Earth-based satellites simultaneously"], a: 1 },
+                { q: "What is the purpose of aperture synthesis (interferometry) in radio astronomy?", o: ["To combine signals from multiple small dishes to simulate one giant telescope", "To block out interference from terrestrial radio stations", "To convert radio waves into visible light instantly", "To track the Sun's magnetic field reversals"], a: 0 },
+                { q: "What did the detection of solar neutrinos definitively prove to astronomers?", o: ["That the Sun's corona is hotter than its surface", "That nuclear fusion is the power source in the Sun's core", "That the solar wind travels past Pluto", "That sunspots contain strong magnetic fields"], a: 1 },
+                { q: "What does helioseismology study?", o: ["The rate of meteor impacts on the Moon", "The internal structure of the Sun by observing surface oscillations", "The changing shapes of constellations over millennia", "The magnetic fields of white dwarf stars"], a: 1 },
+                { q: "How do red giants compare to white dwarfs in terms of density?", o: ["Red giants are incredibly dense; white dwarfs have low density.", "Both have roughly the same density as the Sun.", "Red giants have low density; white dwarfs have very high density.", "Red giants are solid; white dwarfs are gaseous."], a: 2 },
+                { q: "How is a spectroscopic binary star system identified?", o: ["By watching one star pass in front of the other", "By resolving two separate stars in a telescope", "By observing a varying Doppler shift in the spectral lines", "By measuring a wobble in proper motion"], a: 2 },
+                { q: "The celestial coordinate 'Right Ascension' is most similar to which geographical coordinate on Earth?", o: ["Latitude", "Longitude", "Altitude", "Equator"], a: 1 }
+            ],
+            "Part 3: Application & Analysis": [
+                { q: "If a star has a measured parallax of 0.5 seconds of arc, what is its distance in parsecs?", o: ["0.5 pc", "2.0 pc", "5.0 pc", "10.0 pc"], a: 1 },
+                { q: "According to the Stefan-Boltzmann law, if a star is three times as hot as the Sun, how much more energy does it radiate?", o: ["3 times more", "9 times more", "27 times more", "81 times more"], a: 3 },
+                { q: "Based on Wien's law, a star whose radiation peaks in the ultraviolet region is _________ than a star whose radiation peaks in the infrared region.", o: ["larger", "cooler", "hotter", "older"], a: 2 },
+                { q: "Star X has an apparent magnitude of 1, and Star Y has an apparent magnitude of 6. How do their brightness levels compare to the human eye?", o: ["Star X is 5 times brighter than Star Y.", "Star Y is 5 times brighter than Star X.", "Star X is exactly 100 times brighter than Star Y.", "Star Y is exactly 100 times brighter than Star X."], a: 2 },
+                { q: "If you are standing exactly on Earth's equator, where will the north celestial pole appear?", o: ["Directly overhead at the zenith", "About 23.5 degrees above the horizon", "On the northern horizon", "It will not be visible"], a: 2 },
+                { q: "To best observe the peak radiation of a Class O star (surface temperature >30,000 K), which type of telescope would yield the most direct data?", o: ["Radio telescope", "Infrared telescope", "Ultraviolet telescope", "Microwave receiver"], a: 2 },
+                { q: "If the Sun reaches sunspot maximum in 2024, in what year should scientists expect the peak of auroral activity on Earth?", o: ["2024", "2026", "2030", "2035"], a: 1 },
+                { q: "On an H-R diagram, you plot a star that is very hot but has very low luminosity. In which region does this star belong?", o: ["Main sequence", "Supergiants", "Red Giants", "White Dwarfs"], a: 3 },
+                { q: "You observe a star with a surface temperature of 3,000 K but a luminosity 10,000 times that of the Sun. What type of star is this?", o: ["Red Dwarf", "Red Giant", "Blue Giant", "White Dwarf"], a: 1 },
+                { q: "You are analyzing a star's spectrum and notice that all the known absorption lines are shifted toward the red end of the spectrum. What does this indicate?", o: ["The star is moving toward Earth.", "The star is moving away from Earth.", "The star is rotating very rapidly.", "The star has a very high gas density."], a: 1 },
+                { q: "While examining a stellar spectrum, you notice the absorption lines are significantly broadened. Which two factors could cause this?", o: ["High gas density or rapid axial rotation", "Low temperature or slow movement", "Extreme distance or interstellar dust", "Strong magnetic fields or low mass"], a: 0 },
+                { q: "The Zeeman effect causes spectral lines to split. If you observe wide splitting in a star's spectral lines, what can you conclude?", o: ["The star is a visual binary.", "The star has a very strong magnetic field.", "The star is about to undergo a supernova.", "The star has an incredibly low surface temperature."], a: 1 },
+                { q: "Why can astronomers only use the stellar parallax method for relatively nearby stars?", o: ["Distant stars do not emit enough light.", "Distant stars move too fast across the sky.", "The parallax angles of distant stars are too tiny to measure accurately.", "Distant stars are blocked by the solar wind."], a: 2 },
+                { q: "If you wanted to map cool gas and dust clouds in the Milky Way that block visible light, which wavelength window would be most effective?", o: ["Gamma-ray", "Ultraviolet", "X-ray", "Infrared"], a: 3 },
+                { q: "A telescope has a focal length of 1200 mm, and you are using an eyepiece with a focal length of 12 mm. What is the magnifying power?", o: ["10x", "100x", "144x", "1440x"], a: 1 },
+                { q: "Why does an observer in the Philippines (latitude ~14° N) see a mix of northern and southern constellations throughout the year?", o: ["Because the Earth's orbit is highly elliptical.", "Because the celestial equator passes high overhead, leaving only small polar zones hidden.", "Because the Philippines has a very high altitude above sea level.", "Because of the extreme atmospheric refraction near the equator."], a: 1 },
+                { q: "If a sunspot cycle begins a minimum in 2008 and reaches maximum in roughly 4.8 years, when will the next minimum likely occur?", o: ["2013", "2019", "2024", "2030"], a: 1 },
+                { q: "If Earth's axis were not tilted (0° tilt), what would be the primary consequence for our climate?", o: ["The Earth would be permanently frozen.", "Seasonal temperature changes would cease to exist.", "The equator would experience severe winters.", "The solar wind would strip away the atmosphere."], a: 1 },
+                { q: "Star A belongs to Spectral Class F, and Star B belongs to Spectral Class B. Which star has a higher surface temperature?", o: ["Star A", "Star B", "They have the same temperature.", "Cannot be determined from spectral class alone."], a: 1 },
+                { q: "You observe a single point of light through a telescope, but a spectrograph shows two sets of spectral lines that periodically shift back and forth. What have you found?", o: ["An astrometric binary", "A visual binary", "A spectroscopic binary", "An eclipsing binary"], a: 2 },
+                { q: "When comparing radio astronomy to optical astronomy, what is a major operational advantage of radio telescopes?", o: ["They can only be used during a solar eclipse.", "They provide naturally colored images.", "They can observe objects through interstellar dust clouds and can operate during the day.", "They require much smaller apertures to get clear images."], a: 2 },
+                { q: "How do solar granules differ from supergranules?", o: ["Granules are magnetic; supergranules are not.", "Granules last for minutes and are small; supergranules last for hours and are massive.", "Granules occur in the corona; supergranules occur in the core.", "Granules are darker than their surroundings; supergranules are brighter."], a: 1 },
+                { q: "Trace the correct path of energy generated in the Sun from creation to emission.", o: ["Convection Zone -> Core -> Photosphere -> Radiation Zone", "Core -> Convection Zone -> Radiation Zone -> Corona", "Core -> Radiation Zone -> Convection Zone -> Photosphere", "Radiation Zone -> Core -> Chromosphere -> Photosphere"], a: 2 },
+                { q: "Why is the solar corona generally invisible to the naked eye except during a total solar eclipse?", o: ["It does not emit any visible light.", "The intense glare of the photosphere outshines it.", "It is blocked by the Earth's atmosphere.", "It only exists during periods of solar maximum."], a: 1 },
+                { q: "If a star's distance modulus (m-M) is a negative number, what does this tell you about its distance?", o: ["It is exactly 10 parsecs away.", "It is farther than 10 parsecs away.", "It is closer than 10 parsecs away.", "The star is inside our solar system."], a: 2 }
+            ],
+            "Part 4: Evaluating & Creating": [
+                { q: "You are tasked with selecting a site for a new terrestrial infrared observatory. Which location is the best choice?", o: ["A humid valley at sea level", "A high, dry mountaintop", "An underground cavern", "A densely populated city center"], a: 1 },
+                { q: "If you were designing a protocol to identify newly discovered white dwarfs, which combination of data points must you look for?", o: ["High luminosity and low temperature", "Low luminosity and high temperature", "High mass and large diameter", "Strong radio emissions and low density"], a: 1 },
+                { q: "Evaluate the most severe risk a massive, Earth-directed Coronal Mass Ejection (CME) poses to modern society.", o: ["It will cause global temperatures to permanently drop.", "It could cause massive power grid surges and destroy satellite electronics.", "It will strip away Earth's atmospheric oxygen.", "It will cause immediate physical harm to people on the ground."], a: 1 },
+                { q: "Based on the scientific method described in the text, how should one evaluate the claims of astrology?", o: ["As a precise science based on gravitational physics.", "As verifiable facts since ancient civilizations recorded them.", "As unscientific claims based on symbolic meanings that cannot be physically tested.", "As highly accurate predictions based on stellar parallax."], a: 2 },
+                { q: "Formulate the best observational strategy to confirm if a specific sunspot has an unusually strong magnetic field.", o: ["Measure its proper motion across the sky.", "Use a spectrograph to observe the degree of Zeeman splitting in its spectral lines.", "Wait for an eclipse and measure the corona's size above it.", "Calculate its distance modulus."], a: 1 },
+                { q: "Propose the optimal telescope design for discovering incredibly faint, distant galaxies.", o: ["A small, portable refracting telescope", "A massive reflecting telescope placed in orbit above Earth's atmosphere", "A single small radio dish in a valley", "A Dobson reflector in a brightly lit city"], a: 1 },
+                { q: "A student claims that the Big Dipper is the most important constellation in the northern sky. How should you correct this statement?", o: ["The Big Dipper is actually a southern constellation.", "The Big Dipper is not a constellation; it is an asterism within Ursa Major.", "The Big Dipper is the only constellation recognized by the IAU.", "The Big Dipper is technically a galaxy, not a constellation."], a: 1 },
+                { q: "Formulate a hypothesis for why the Skylab space station lost altitude and crashed during a period of solar maximum.", o: ["The solar wind physically pushed it out of orbit.", "High-energy radiation heated and expanded Earth's upper atmosphere, increasing friction and drag on the station.", "Sunspots altered Earth's gravitational pull.", "A solar flare melted the station's solar panels instantly."], a: 1 },
+                { q: "Which observational evidence best validates the theory that the Sun's core fuses hydrogen into helium?", o: ["The detection of solar neutrinos emerging from the Sun", "The measurement of the solar wind's speed", "The 11-year sunspot cycle", "The presence of Fraunhofer lines in the photosphere"], a: 0 },
+                { q: "Evaluate why the resolution of the 'solar neutrino problem' was a significant breakthrough in physics.", o: ["It proved that the Sun does not use nuclear fusion.", "It revealed that neutrinos oscillate and change types, proving early detectors weren't malfunctioning.", "It showed that the Sun is much older than previously thought.", "It proved that the solar core is made of iron, not hydrogen."], a: 1 },
+                { q: "Design an observation to definitively prove that Earth revolves around the Sun.", o: ["Track the daily rising and setting of the Sun.", "Measure the stellar parallax of a nearby star at six-month intervals.", "Observe the phases of the Moon over a month.", "Record the shifting positions of sunspots over two weeks."], a: 1 },
+                { q: "Which type of binary star system provides the most reliable data for calculating the exact mass and diameter of the member stars?", o: ["Astrometric binaries", "Optical doubles", "Eclipsing binaries", "Visual binaries"], a: 2 },
+                { q: "Justify why the International Astronomical Union (IAU) established 88 official constellations.", o: ["To preserve ancient Greek mythology exactly as it was written.", "To divide the sky into standardized, official regions for mapping and reference.", "Because only 88 groups of stars physically interact with each other.", "To limit the number of stars astronomers are allowed to name."], a: 1 },
+                { q: "Predict what would happen to the Sun's energy output if its convection zone suddenly became a radiation zone.", o: ["Energy would reach the surface much faster, causing an explosion.", "Energy transport to the surface would slow down drastically, altering the Sun's stability.", "The Sun would immediately turn into a white dwarf.", "The solar wind would become entirely composed of neutrinos."], a: 1 },
+                { q: "Evaluate the historical significance of Joseph von Fraunhofer's cataloging of dark spectral lines.", o: ["It proved that the Sun is moving through the galaxy.", "It established the foundation for determining the chemical composition of stars.", "It was the first proof of the Big Bang.", "It demonstrated that the Sun's corona is hotter than its surface."], a: 1 },
+                { q: "Formulate a hypothesis explaining why high-speed solar wind streams escape specifically from coronal holes.", o: ["Coronal holes have the highest gas density, pushing material out.", "Coronal holes represent regions of weaker magnetic fields, allowing charged particles to flow freely into space.", "Coronal holes are directly connected to the core's nuclear fusion.", "Coronal holes contain super-massive black holes."], a: 1 },
+                { q: "Judge the primary scientific advantage of using an array of radio telescopes (like the VLA) over building a single massive dish.", o: ["Arrays are completely immune to atmospheric interference.", "Arrays provide the high resolving power of a giant dish through aperture synthesis but are much more cost-effective.", "Arrays can detect optical light as well as radio waves.", "Arrays do not require computers to process their signals."], a: 1 },
+                { q: "Evaluate why analyzing the hydrogen line in stellar spectra is so critical for astronomers.", o: ["Because hydrogen is the rarest element, finding it is a breakthrough.", "Because hydrogen is the most abundant element, its lines provide widespread baseline data across almost all stars.", "Because hydrogen lines are the only ones visible to the naked eye.", "Because hydrogen lines block out all other elements' lines."], a: 1 },
+                { q: "Create an accurate analogy to explain the concept of the 'celestial sphere' to a beginner.", o: ["It is like a flat map laid out on a table.", "It is like a giant, hollow projection dome surrounding the Earth with stars painted on the inside.", "It is like a ladder reaching from Earth to the Sun.", "It is like a rapidly spinning top."], a: 1 },
+                { q: "Assess the primary limitation of using stellar parallax to measure cosmic distances.", o: ["It only works during a solar eclipse.", "It requires sending probes into deep space.", "The angles become too infinitesimately small to measure for stars beyond our immediate galactic neighborhood.", "It only works on planets, not stars."], a: 2 },
+                { q: "Defend the decision to launch the Chandra X-ray Observatory into space rather than building it on a high mountain.", o: ["Space offers a better view of the ground.", "X-rays cannot penetrate Earth's atmosphere, so an Earth-based X-ray telescope would detect nothing.", "X-ray mirrors are too heavy to construct on Earth.", "High mountains are too cold for X-ray detectors to function."], a: 1 },
+                { q: "If a solar observer notes the sudden appearance of extensive faculae near the Sun's limb, what is a justified scientific prediction?", o: ["The Sun is about to enter a deep solar minimum.", "There is a heightened probability of increased solar activity, such as sunspots or flares, in that region.", "A total solar eclipse is imminent.", "The Sun's core has stopped fusing hydrogen."], a: 1 },
+                { q: "Critically analyze why the term 'failed stars' is often applied to brown dwarfs.", o: ["They exploded before they could fully form.", "They lack sufficient mass to generate the core temperatures needed to sustain hydrogen fusion.", "They were ejected from their galaxies.", "They orbit planets instead of the other way around."], a: 1 },
+                { q: "Evaluate how the phenomenon of 'limb darkening' provides evidence for the Sun's temperature structure.", o: ["It proves that the Sun's core is cold.", "It shows that the light from the edges comes from higher, cooler layers of the photosphere.", "It proves that sunspots only occur at the equator.", "It proves that the corona is blocking the light."], a: 1 },
+                { q: "Design a study utilizing Helioseismology. Which primary data set would you need to collect?", o: ["The exact number of sunspots appearing each month", "Doppler shifts of spectral lines showing the frequencies of surface oscillations", "The temperature of the solar wind at Earth's orbit", "High-resolution images of solar flares"], a: 1 }
+            ]
+        };
+
+        // Organized Identification Data (Extracted from Concept Reviewer content)
+        const identData = {
+            "Week 1: The Starry Sky": {
+                title: "The Starry Sky",
+                desc: "Constellations, Coordinates, and Apparent Motions.",
+                items: [
+                    { q: "An imaginary sphere surrounding the observer on Earth where all celestial objects appear to lie.", a: "Celestial sphere" },
+                    { q: "The boundary between Earth and sky.", a: "Horizon" },
+                    { q: "The point directly overhead of an observer.", a: "Zenith" },
+                    { q: "The apparent path of the Sun against the background stars.", a: "Ecliptic" },
+                    { q: "A well-known pattern of stars forming part of a larger constellation, like the Big Dipper.", a: "Asterism" },
+                    { q: "The smooth daily paths stars appear to take across the sky due to Earth's rotation.", a: "Diurnal motion" },
+                    { q: "Stars that never rise or set, remaining above the horizon at all times of the year.", a: "Circumpolar stars" },
+                    { q: "Events that occur when the Sun crosses the celestial equator, making day and night nearly equal globally.", a: "Equinoxes" },
+                    { q: "The celestial coordinate measuring position eastward along the celestial equator, expressed in hours, minutes, and seconds.", a: "Right Ascension" }
+                ]
+            },
+            "Week 2: Light & Telescopes": {
+                title: "Light & Telescopes",
+                desc: "Electromagnetic Spectrum and Telescopic observation.",
+                items: [
+                    { q: "The distance from any point on a wave to the next identical point, such as crest to crest.", a: "Wavelength" },
+                    { q: "The number of waves passing a fixed point in a given time, measured in Hertz.", a: "Frequency" },
+                    { q: "A perfect radiator whose brightness at different wavelengths depends only on temperature.", a: "Blackbody" },
+                    { q: "The law stating that the wavelength at which a blackbody emits the greatest amount of radiation is inversely proportional to its temperature.", a: "Wien's law" },
+                    { q: "A type of telescope that uses a front lens to bend starlight to a focal point.", a: "Refracting telescope" },
+                    { q: "The ability of a telescope to produce sharp images and separate close objects.", a: "Resolving power" },
+                    { q: "A technique that combines beams from multiple telescopes to simulate one large aperture.", a: "Interferometry (or Aperture synthesis)" }
+                ]
+            },
+            "Week 3: The Stars": {
+                title: "The Stars",
+                desc: "Distances, Spectra, Luminosity, and Binaries.",
+                items: [
+                    { q: "The apparent change in a star's position observed when sighted from opposite sides of Earth's orbit.", a: "Stellar parallax" },
+                    { q: "The distance to an imaginary star whose parallax is 1 second of arc (approx. 3.26 light-years).", a: "Parsec" },
+                    { q: "A pattern of dark lines across a continuous spectrum produced when an atom absorbs light.", a: "Absorption spectrum" },
+                    { q: "The state of an undisturbed atom with the least possible energy.", a: "Ground state" },
+                    { q: "The astronomer who modified the stellar classification system to OBAFGKMLT.", a: "Annie J. Cannon" },
+                    { q: "A star's speed toward or away from us along the line of sight.", a: "Radial velocity" },
+                    { q: "The splitting or broadening of spectral lines in the presence of a magnetic field.", a: "Zeeman effect" },
+                    { q: "The actual amount of light a star shines into space each second, regardless of its distance from Earth.", a: "Luminosity" },
+                    { q: "A plot of stellar luminosity versus surface temperature.", a: "Hertzsprung-Russell (H-R) diagram" },
+                    { q: "A binary star system whose nature is revealed by varying Doppler shifts in spectral lines.", a: "Spectroscopic binary" }
+                ]
+            },
+            "Week 4: The Sun": {
+                title: "The Sun",
+                desc: "Internal Structure, Atmosphere, and Solar Cycles.",
+                items: [
+                    { q: "The visible surface of the Sun, translating to 'light ball'.", a: "Photosphere" },
+                    { q: "The layer of the Sun's atmosphere visible during a total solar eclipse as a reddish glow.", a: "Chromosphere" },
+                    { q: "The outermost layer of the Sun's atmosphere, reaching up to 2 million K.", a: "Corona" },
+                    { q: "Neutral, nearly massless particles produced as a by-product of nuclear fusion in the Sun's core.", a: "Neutrinos" },
+                    { q: "The phenomenon where the Sun rotates faster at its equator than at its poles.", a: "Differential rotation" },
+                    { q: "The study of the Sun's internal structure by observing oscillations ('sunquakes') on its surface.", a: "Helioseismology" },
+                    { q: "Convection cells on the Sun's surface that cause a mottled, grainy texture.", a: "Granules" },
+                    { q: "Narrow, fiery jets of gas that extend upward around the boundaries of supergranules into the chromosphere.", a: "Spicules" },
+                    { q: "Bright, white patches near the Sun's limb indicating areas of increased solar activity.", a: "Faculae" },
+                    { q: "Temporary, dark, and cooler patches on the photosphere with intense magnetic fields.", a: "Sunspots" },
+                    { q: "Massive eruptions propelling vast amounts of plasma and prominences outward from the corona into space.", a: "Coronal Mass Ejections (CMEs)" },
+                    { q: "A continuous stream of energetic, electrically charged particles flowing outward from the Sun.", a: "Solar wind" }
+                ]
+            }
+        };
+
+        // State Variables
+        let currentMode = null; 
+        let currentDataSet = null; 
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        // Ensure MathJax renders formulas when switching views or loading dynamic content
+        function triggerMathJax() {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err));
+            }
+        }
+
+        // Initialize Menus
+        function initMenus() {
+            // MCQ Menu
+            const mcqGrid = document.getElementById('mcq-grid');
+            Object.keys(mcqData).forEach((level) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${level}</h3><p>Practice ${mcqData[level].length} questions in this category.</p>`;
+                card.onclick = () => startMcqQuiz(level);
+                mcqGrid.appendChild(card);
+            });
+
+            // Ident Menu
+            const identGrid = document.getElementById('ident-grid');
+            Object.keys(identData).forEach((key) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${identData[key].title}</h3><p>${identData[key].desc}</p>`;
+                card.onclick = () => startIdentQuiz(key);
+                identGrid.appendChild(card);
+            });
+
+            triggerMathJax();
+        }
+        initMenus();
+
+        // Main Navigation Switch
+        function switchMainTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            // Set active state on main nav buttons
+            if(tabId === 'reviewer') document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            if(tabId === 'mcq-menu') document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            if(tabId === 'ident-menu') document.querySelectorAll('.nav-btn')[2].classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.querySelector('main').scrollTop = 0;
+            currentMode = null;
+
+            triggerMathJax();
+        }
+
+        // Universal Back Button
+        function goBackToMenu() {
+            if (currentMode === 'mcq') {
+                switchMainTab('mcq-menu');
+            } else if (currentMode === 'ident') {
+                switchMainTab('ident-menu');
+            }
+        }
+
+        // --- MCQ QUIZ LOGIC ---
+        function startMcqQuiz(level) {
+            currentMode = 'mcq';
+            currentDataSet = mcqData[level];
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; 
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('mcq-quiz').classList.add('active');
+            
+            loadMcqQuestion();
+        }
+
+        function loadMcqQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            // UI Reset
+            document.getElementById('mcq-feedback').style.display = 'none';
+            document.getElementById('mcq-action-btn').style.display = 'none';
+            
+            // Progress
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('mcq-progress-fill').style.width = `${percent}%`;
+
+            // Text
+            document.getElementById('mcq-question-text').innerHTML = `${questionIndex + 1}. ${qData.q}`;
+
+            // Options
+            const container = document.getElementById('mcq-options');
+            container.innerHTML = '';
+
+            qData.o.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `mcq-radio`;
+                radio.value = i;
+                
+                // Auto check answer on selection
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkMcqAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = `${String.fromCharCode(65 + i)}. ${optText}`;
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            
+            // Setup Next Button
+            const actionBtn = document.getElementById('mcq-action-btn');
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadMcqQuestion();
+                } else {
+                    showResults();
+                }
+            };
+
+            triggerMathJax();
+        }
+
+        function checkMcqAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('mcq-options');
+            const options = container.querySelectorAll('.option');
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('mcq-feedback');
+
+            if(selectedIndex === correctIndex) {
+                feedbackDiv.innerText = 'Correct!';
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--correct)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                feedbackDiv.innerText = `Incorrect. The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--incorrect)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--correct)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            document.getElementById('mcq-action-btn').style.display = 'block';
+        }
+
+        // --- IDENTIFICATION QUIZ LOGIC ---
+        function startIdentQuiz(topicKey) {
+            currentMode = 'ident';
+            currentDataSet = identData[topicKey].items;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex';
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('ident-quiz').classList.add('active');
+            
+            loadIdentQuestion();
+        }
+
+        function loadIdentQuestion() {
+            const qData = currentDataSet[questionIndex];
+            hasAnswered = false; 
+            
+            // Progress
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('ident-progress-fill').style.width = `${percent}%`;
+
+            // Reset UI
+            document.getElementById('ident-question-text').innerHTML = `${questionIndex + 1}. ${qData.q}`;
+            const inputField = document.getElementById('ident-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            
+            document.getElementById('ident-answer').style.display = 'none';
+            document.getElementById('self-grade-container').style.display = 'none';
+            
+            const actionBtn = document.getElementById('ident-action-btn');
+            actionBtn.style.display = 'block';
+            actionBtn.innerText = 'Reveal Answer';
+            
+            // Set focus
+            setTimeout(() => inputField.focus(), 100);
+
+            actionBtn.onclick = () => {
+                hasAnswered = true;
+                inputField.disabled = true;
+                const ansDiv = document.getElementById('ident-answer');
+                ansDiv.innerHTML = `Correct Answer: ${qData.a}`;
+                ansDiv.style.display = 'block';
+                
+                document.getElementById('self-grade-container').style.display = 'block';
+                actionBtn.style.display = 'none'; 
+                
+                // Focus on "Yes" button for quick keyboard flow
+                setTimeout(() => document.getElementById('btn-yes').focus(), 100);
+            };
+
+            triggerMathJax();
+        }
+
+        // Bound to the "Yes" / "No" buttons in HTML
+        function handleIdentSelfGrade(isCorrect) {
+            if(isCorrect) {
+                score++;
+                updateScoreBadge();
+            }
+            if (questionIndex < currentDataSet.length - 1) {
+                questionIndex++;
+                loadIdentQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${currentDataSet.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            
+            // Push progress to 100% just for visual completion
+            if(currentMode === 'mcq') document.getElementById('mcq-progress-fill').style.width = '100%';
+            if(currentMode === 'ident') document.getElementById('ident-progress-fill').style.width = '100%';
+            
+            const total = currentDataSet.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep studying!";
+            if(percent >= 90) msg = "Astronomical Master!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentMode === 'mcq') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('mcq-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                } else if (currentMode === 'ident') {
+                    const actionBtn = document.getElementById('ident-action-btn');
+                    // If haven't revealed yet, reveal it
+                    if (!hasAnswered && actionBtn.style.display !== 'none') {
+                        actionBtn.click();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
